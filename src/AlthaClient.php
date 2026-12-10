@@ -6,6 +6,7 @@ namespace AlthoSalud\Altha;
 
 use AlthoSalud\Altha\Contract\AlthaClientInterface;
 use AlthoSalud\Altha\Contract\HttpTransportInterface;
+use AlthoSalud\Altha\Contract\InstagramClientInterface;
 use AlthoSalud\Altha\Dto\ApplicationCredentials;
 use AlthoSalud\Altha\Dto\BotSettings;
 use AlthoSalud\Altha\Dto\ChannelStatus;
@@ -176,6 +177,15 @@ final readonly class AlthaClient implements AlthaClientInterface
         }
 
         return PricingQuote::fromArray($this->request('GET', '/api/v1/pricing/quote?sku='.rawurlencode($sku)));
+    }
+
+    /**
+     * Additive Instagram API client sharing base URL, API key, and transport.
+     * Not part of AlthaClientInterface — existing implementors stay compatible.
+     */
+    public function instagram(): InstagramClientInterface
+    {
+        return new InstagramClient($this->baseUrl, $this->apiKey, $this->transport);
     }
 
     private function phoneSegment(string $phone): string

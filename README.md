@@ -1,6 +1,6 @@
 # Altha PHP SDK
 
-Cliente PHP tipado para la [Altha WhatsApp Platform API](https://altha.althoapp.com).
+Cliente PHP tipado para la [Altha Platform API](https://altha.althoapp.com) (WhatsApp + Instagram).
 
 Sin dependencias de framework: solo **PHP 8.2+** y **ext-curl**.
 
@@ -62,7 +62,18 @@ $client->sendIntakeMessage('5491112345678', 'Hola, te atiende la farmacia.');
 $media = $client->getIntakeMedia(15);
 // $media->url expira en $media->expiresInSeconds. El SDK no descarga el archivo.
 $client->releaseIntakeThread('5491112345678');
+
+// Instagram (scopes instagram:read|manage|send). Additive — no cambia AlthaClientInterface.
+$ig = $client->instagram();
+$ig->getChannel();
+$session = $ig->connect(['return_id' => 'console', 'correlation' => 'opaque-host-ref']);
+// $session->authorizationUrl — abrir en el navegador del operador
+$page = $ig->listConversations();
+$ig->sendMessage($page->items[0]['id'], 'Hola', idempotencyKey: 'unique-key');
+$ig->disconnect();
 ```
+
+Para GoSalud / hosts: preferir `^0.3` (o path repo `../altha-php` durante el piloto). Publicar el tag `v0.3.0` en `altha-php` antes de activar el consumo en producción.
 
 Directory (`getDirectoryChannel()`, `getDirectoryStatus()`) responde 403 si el producto no está habilitado y 501 mientras la API siga en stub. Esos estados llegan como `ApiException`.
 
