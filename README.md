@@ -73,7 +73,7 @@ $ig->sendMessage($page->items[0]['id'], 'Hola', idempotencyKey: 'unique-key');
 $ig->disconnect();
 ```
 
-Para GoSalud / hosts: preferir `^0.3` (o path repo `../altha-php` durante el piloto). Publicar el tag `v0.3.0` en `altha-php` antes de activar el consumo en producción.
+Para GoSalud / hosts: preferir `^0.1.2` (o path repo `../altha-php` durante el piloto).
 
 Directory (`getDirectoryChannel()`, `getDirectoryStatus()`) responde 403 si el producto no está habilitado y 501 mientras la API siga en stub. Esos estados llegan como `ApiException`.
 
@@ -102,7 +102,7 @@ services:
             $apiKey: null
 ```
 
-## API cubierta (v0.2)
+## API cubierta (v0.1.2)
 
 | Método SDK | HTTP |
 |------------|------|
