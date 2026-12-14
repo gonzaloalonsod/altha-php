@@ -122,9 +122,19 @@ Host Protocol (`/altha/v1/*`) lo implementa el host. Este paquete no lo llama. E
 ## Desarrollo
 
 ```bash
-symfony composer install
-symfony composer test
-symfony composer check
+composer install
+composer check   # cs + stan + test
 ```
+
+### Scripts (`scripts/`)
+
+Atajos locales que delegan a los scripts de Composer (una sola fuente de verdad):
+
+| Script | Equivale a |
+|--------|------------|
+| `./scripts/sh-test.sh` | `composer test` |
+| `./scripts/sh-phpstan.sh` | `composer stan` |
+| `./scripts/sh-php-cs-fixer.sh` | `composer cs:fix` |
+| `./scripts/sh-ci-checks.sh` | mismo gate que CI (`composer check`) |
 
 Local API: `https://altha.althoapp.wip`.
